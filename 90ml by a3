@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211711">
+<meta name="description" content="90ml by A3 — 90 Days. My Life. My Rules.">
+<title>90ml by A3</title>
+
+<style>
+:root {
+  --bg:#211711;
+  --panel:#302219;
+  --gold:#d6a66a;
+  --cream:#f5e8d6;
+  --muted:#b9a795;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--cream);
+  font-family:Arial,sans-serif;
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 7%;
+  border-bottom:1px solid #ffffff18;
+}
+.logo {font-size:27px;font-weight:900}
+.logo span {color:var(--gold)}
+nav a {
+  color:var(--cream);
+  text-decoration:none;
+  margin-left:20px;
+  font-size:13px;
+}
+button {
+  background:var(--gold);
+  color:#211711;
+  border:0;
+  border-radius:30px;
+  padding:14px 24px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.hero {
+  min-height:570px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:65px 20px;
+  background:radial-gradient(ellipse at center,#563a25 0%,#211711 68%);
+}
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:12px;
+}
+.hero h1 {
+  font-size:clamp(43px,9vw,90px);
+  line-height:1.05;
+  margin:24px 0;
+  letter-spacing:-3px;
+}
+.hero h1 span {color:var(--gold)}
+.hero p {
+  color:var(--muted);
+  max-width:510px;
+  line-height:1.8;
+  margin-bottom:30px;
+}
+section {padding:65px 7%}
+.section-title {text-align:center;margin-bottom:35px}
+.section-title h2 {font-size:32px}
+.section-title p {color:var(--muted)}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+.pillar {
+  background:var(--panel);
+  border:1px solid #ffffff16;
+  border-radius:18px;
+  padding:25px;
+  min-height:145px;
+}
+.pillar .symbol {font-size:27px}
+.pillar h3 {color:var(--gold);margin-bottom:8px}
+.pillar p {color:var(--muted);font-size:14px;line-height:1.6}
+.journey {
+  text-align:center;
+  background:#302219;
+  border-radius:24px;
+  padding:45px 20px;
+}
+.journey h2 {font-size:32px}
+.journey p {color:var(--muted);line-height:1.7}
+footer {
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+  border-top:1px solid #ffffff18;
+  font-size:12px;
+}
+#dashboard {display:none}
+.day-number {font-size:55px;color:var(--gold);font-weight:bold}
+textarea {
+  width:100%;
+  min-height:110px;
+  background:#211711;
+  color:var(--cream);
+  border:1px solid #765b42;
+  border-radius:12px;
+  padding:14px;
+  margin:12px 0;
+  font:inherit;
+}
+@media(max-width:600px) {
+  header {padding:18px 5%}
+  nav a {margin-left:9px;font-size:11px}
+  section {padding:48px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">90<span>ml</span></div>
+  <nav>
+    <a href="#pillars">Pillars</a>
+    <a href="#journey">Journey</a>
+  </nav>
+</header>
+
+<main id="landing">
+
+<div class="hero">
+  <div class="eyebrow">PRESENTED BY A3PLAYERS</div>
+  <h1>90 DAYS.<br><span>MY LIFE.</span><br>MY RULES.</h1>
+  <p>
+    Ninety days to reconnect with yourself.
+    Build better habits, discover your potential,
+    and create a life that feels truly yours.
+  </p>
+  <button onclick="beginJourney()">BEGIN MY JOURNEY</button>
+</div>
+
+<section id="pillars">
+  <div class="section-title">
+    <div class="eyebrow">SIX PILLARS. ONE YOU.</div>
+    <h2>Build your own balance.</h2>
+    <p>Every part of your life deserves attention.</p>
+  </div>
+
+  <div class="grid">
+    <div class="pillar">
+      <div class="symbol">🧠</div>
+      <h3>Mind</h3>
+      <p>Learn, reflect and develop mental clarity.</p>
+    </div>
+    <div class="pillar">
+      <div class="symbol">🌿</div>
+      <h3>Body</h3>
+      <p>Move, nourish and respect your body.</p>
+    </div>
+    <div class="pillar">
+      <div class="symbol">🎨</div>
+      <h3>Craft</h3>
+      <p>Practice your skills and create meaningful work.</p>
+    </div>
+    <div class="pillar">
+      <div class="symbol">💰</div>
+      <h3>Wealth</h3>
+      <p>Build financial awareness and discipline.</p>
+    </div>
+    <div class="pillar">
+      <div class="symbol">❤️</div>
+      <h3>Relationships</h3>
+      <p>Connect, communicate, and care deeply.</p>
+    </div>
+    <div class="pillar">
+      <div class="symbol">☀️</div>
+      <h3>Presence</h3>
+      <p>Slow down and experience the present moment.</p>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="journey">
+    <div class="eyebrow">YOUR NEXT 90 DAYS</div>
+    <h2>Start where you are.</h2>
+    <p>
+      No comparisons. No perfect timing.
+      Just one small step, followed by another.
+    </p>
+    <button onclick="beginJourney()">START DAY 1</button>
+  </div>
+</section>
+
+</main>
+
+<section id="dashboard">
+  <div class="section-title">
+    <div class="eyebrow">YOUR PERSONAL JOURNEY</div>
+    <h2>Welcome to your 90ml life.</h2>
+    <div class="day-number">DAY 1</div>
+    <p>Today is yours. Make it meaningful.</p>
+  </div>
+
+  <div class="pillar">
+    <h3>My daily reflection</h3>
+    <p>What is one thing you want to do for yourself today?</p>
+    <textarea id="reflection" placeholder="Write your thoughts here..."></textarea>
+    <button onclick="saveReflection()">SAVE MY REFLECTION</button>
+    <p id="saved"></p>
+  </div>
+</section>
+
+<footer>
+  90ml by A3 · 90 DAYS. MY LIFE. MY RULES.<br><br>
+  A personal journey. Your own pace.
+</footer>
+
+<script>
+function beginJourney() {
+  document.getElementById("landing").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+  window.scrollTo(0,0);
+}
+function saveReflection() {
+  const value=document.getElementById("reflection").value;
+  try {
+    localStorage.setItem("90ml-day1-reflection",value);
+    document.getElementById("saved").textContent="Your reflection is saved on this device.";
+  } catch(e) {
+    document.getElementById("saved").textContent="Unable to save on this device.";
+  }
+}
+try {
+  const previous=localStorage.getItem("90ml-day1-reflection");
+  if(previous!==null) document.getElementById("reflection").value=previous;
+} catch(e) {}
+</script>
+
+</body>
+</html>
