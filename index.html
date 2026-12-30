@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d2d">
+<meta name="description" content="90ML BY A3 — 90 days. One life. Your transformation.">
+<title>90ML BY A3 — Your 90-day journey</title>
+<style>
+:root{--green:#173d2d;--green2:#24543e;--cream:#f6f1e7;--paper:#fffdf7;--gold:#c8a66a;--ink:#1e3027;--muted:#78847a;--line:#e7e2d7;--red:#a94d42}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.top{background:var(--green);color:#fff;padding:16px max(20px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:5}.brand{font-weight:900;letter-spacing:.04em;font-size:20px}.brand span{color:var(--gold)}.top small{color:#d8e1d8}.wrap{max-width:1160px;margin:auto;padding:28px 20px 90px}.welcome{background:linear-gradient(120deg,#173d2d,#2d6548);border-radius:24px;padding:34px;color:white;position:relative;overflow:hidden}.welcome:after{content:"90";position:absolute;right:22px;top:-45px;font-size:210px;font-weight:900;color:#ffffff0c;line-height:1}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}.welcome h1{font-size:clamp(32px,6vw,54px);line-height:1.04;margin:12px 0;max-width:650px;letter-spacing:-.04em}.welcome p{color:#e0e9df;max-width:590px}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spacer{flex:1}.btn{border:0;border-radius:999px;padding:12px 19px;background:var(--gold);color:#1b2e22;font-weight:800}.btn.dark{background:var(--green);color:white}.btn.ghost{background:transparent;border:1px solid #ffffff55;color:white}.btn.light{background:#edf1e9;color:var(--green)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.stat,.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:19px}.stat strong{font-size:26px;display:block;color:var(--green)}.stat span,.muted{color:var(--muted);font-size:13px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}.section-head h2{margin:0;font-size:24px;letter-spacing:-.03em}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pillar{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:155px}.pillar .emoji{font-size:27px}.pillar h3{margin:8px 0 3px;color:var(--green)}.pillar p{margin:0;color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:1.3fr .7fr;gap:15px}.task{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{accent-color:var(--green);margin-top:5px}.task label{flex:1}.task.done label{text-decoration:line-through;color:var(--muted)}.field{width:100%;border:1px solid var(--line);border-radius:12px;background:white;padding:12px;color:var(--ink);margin:7px 0 12px}.field:focus{outline:2px solid #c8a66a88;border-color:var(--gold)}textarea.field{min-height:105px;resize:vertical}.nav{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}.nav button{border:1px solid var(--line);background:#fffdf7;color:var(--green);padding:9px 14px;border-radius:999px;font-weight:700}.nav button.active{background:var(--green);color:white;border-color:var(--green)}.pilltag{display:inline-block;background:#edf1e9;color:var(--green);padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800}.money{font-size:36px;font-weight:900;color:var(--green)}.notice{background:#fff5dc;border:1px solid #ead7a8;color:#624c20;border-radius:14px;padding:13px;font-size:13px}.post{border-bottom:1px solid var(--line);padding:14px 0}.post:last-child{border:0}.post strong{color:var(--green)}.footer{text-align:center;color:var(--muted);font-size:12px;margin:35px 0 10px}.modal{position:fixed;inset:0;background:#0c1b14aa;z-index:10;display:grid;place-items:center;padding:18px}.modalbox{background:var(--paper);border-radius:22px;padding:26px;width:min(460px,100%);max-height:90vh;overflow:auto}.modalbox h2{margin-top:0;color:var(--green)}.tiny{font-size:11px;color:var(--muted)}.progress{height:9px;background:#e8e5dc;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green);width:0}.link{color:var(--green);font-weight:800}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.welcome{padding:25px}.top{padding:13px 18px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{padding:18px 14px 70px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:22px}.welcome h1{font-size:38px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">90<span>ML</span> BY A3</div><div class="row"><small id="headerStatus">Your 90-day journey</small><button class="btn ghost" id="accountBtn" onclick="openProfile()">Sign in</button></div></header>
+<main class="wrap">
+<section id="onboarding" class="welcome">
+ <div class="eyebrow">PRESENTED BY A3PLAYERS</div><h1>90 DAYS.<br>ONE LIFE.<br><span style="color:#d8b77d">YOUR TRANSFORMATION.</span></h1>
+ <p>Build better habits, develop your craft, grow your wealth and make space for what matters. One intentional day at a time.</p>
+ <button class="btn" onclick="openSignup()">START MY FREE DAY</button>
+ <p class="tiny" style="color:#dce5dc;margin-top:14px">Day 1 is free. From Day 2, ₹9 is charged daily from your prepaid 90ML wallet when wallet billing is activated.</p>
+</section>
+<div id="app" class="hidden">
+ <section class="welcome">
+  <div class="eyebrow">YOUR PERSONAL JOURNEY</div><h1 id="hello">Welcome back.</h1><p id="dateLine">A small step today makes a difference tomorrow.</p>
+  <div class="row"><span class="pilltag" id="dayTag">DAY 1 / 90</span><span class="pilltag" id="accessTag">FREE FIRST DAY</span><span class="spacer"></span><button class="btn" onclick="showTab('wallet')">Recharge wallet</button></div>
+ </section>
+ <div class="stats">
+  <div class="stat"><strong id="dayStat">1/90</strong><span>Journey day</span></div>
+  <div class="stat"><strong id="balanceStat">₹0</strong><span>Wallet balance</span></div>
+  <div class="stat"><strong id="tasksStat">0%</strong><span>Today's progress</span></div>
+  <div class="stat"><strong id="streakStat">0</strong><span>Day streak</span></div>
+ </div>
+ <nav class="nav">
+  <button class="active" data-tab="home" onclick="showTab('home')">Dashboard</button>
+  <button data-tab="journey" onclick="showTab('journey')">90-day journey</button>
+  <button data-tab="lounge" onclick="showTab('lounge')">Lounge</button>
+  <button data-tab="wallet" onclick="showTab('wallet')">My wallet</button>
+  <button data-tab="profile" onclick="showTab('profile')">Profile</button>
+ </nav>
+ <section id="tab-home">
+  <div class="section-head"><div><div class="eyebrow">SIX PILLARS. ONE YOU.</div><h2>Build your own balance.</h2></div></div>
+  <div class="grid">
+   <article class="pillar"><div class="emoji">🧠</div><h3>Mind</h3><p>Learn, reflect and develop mental clarity.</p></article>
+   <article class="pillar"><div class="emoji">🌿</div><h3>Body</h3><p>Move, nourish and respect your body.</p></article>
+   <article class="pillar"><div class="emoji">🎨</div><h3>Craft</h3><p>Practice skills and create meaningful work.</p></article>
+   <article class="pillar"><div class="emoji">💰</div><h3>Wealth</h3><p>Build financial awareness and discipline.</p></article>
+   <article class="pillar"><div class="emoji">❤️</div><h3>Relationships</h3><p>Connect, communicate and care deeply.</p></article>
+   <article class="pillar"><div class="emoji">☀️</div><h3>Presence</h3><p>Slow down and experience the present.</p></article>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">MAKE TODAY COUNT</div><h2>Today's planner</h2></div><span class="muted" id="taskCount">0 of 5 complete</span></div>
+  <div class="layout"><div class="card"><div id="taskList"></div><div class="progress"><i id="taskProgress"></i></div></div><div class="card"><h3 style="margin-top:0">Daily reflection</h3><p class="muted">What is one thing you want to do for yourself today?</p><textarea id="reflection" class="field" placeholder="Write your thoughts..."></textarea><button class="btn dark" onclick="saveReflection()">Save reflection</button><p id="reflectionMsg" class="tiny"></p></div></div>
+ </section>
+ <section id="tab-journey" class="hidden">
+  <div class="section-head"><div><div class="eyebrow">90 DAYS OF INTENTION</div><h2>Your journey map</h2></div></div>
+  <div class="card"><div class="row"><div><div class="money" id="journeyDay">1</div><span class="muted">Current journey day</span></div><span class="spacer"></span><span class="pilltag">90 DAYS</span></div><div class="progress" style="margin:18px 0"><i id="journeyProgress"></i></div><p class="muted">Days 1–30: Build foundations · Days 31–60: Build consistency · Days 61–90: Grow with purpose.</p></div>
+  <div class="grid" style="margin-top:14px"><div class="pillar"><span class="pilltag">DAYS 1–30</span><h3>Foundation</h3><p>Discover your baseline and build simple daily habits.</p></div><div class="pillar"><span class="pilltag">DAYS 31–60</span><h3>Consistency</h3><p>Strengthen routines and make meaningful progress.</p></div><div class="pillar"><span class="pilltag">DAYS 61–90</span><h3>Growth</h3><p>Review your progress and set your next direction.</p></div></div>
+ </section>
+ <section id="tab-lounge" class="hidden">
+  <div class="section-head"><div><div class="eyebrow">COMMUNITY & CONNECTION</div><h2>90ML Lounge</h2></div></div>
+  <div class="notice">The Lounge preview saves posts only in this browser. Public member accounts, moderation and shared community feeds require the live backend.</div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Share a thought</h3><textarea id="postText" class="field" placeholder="Share a lesson, win or idea with the community..."></textarea><button class="btn dark" onclick="addPost()">Publish to my preview</button></div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Community wall</h3><div id="posts"></div></div>
+ </section>
+ <section id="tab-wallet" class="hidden">
+  <div class="section-head"><div><div class="eyebrow">PREPAID DAILY ACCESS</div><h2>My 90ML wallet</h2></div></div>
+  <div class="card"><div class="muted">Available wallet balance</div><div class="money" id="walletAmount">₹0.00</div><p class="muted">Daily service charge: <strong>₹9</strong> from Day 2 onwards.</p><div class="notice">Recharge payments are opened through your Razorpay payment page. Wallet credit and automatic daily deductions are NOT active until a secure server-side payment webhook and wallet ledger are connected. Never treat a payment screenshot or button click as payment confirmation.</div>
+   <h3>Recharge your wallet</h3><p class="muted">Choose an amount, then continue to your payment page. The payment provider may ask you to enter the amount.</p>
+   <div class="row"><button class="btn light" onclick="recharge(45)">₹45</button><button class="btn light" onclick="recharge(90)">₹90</button><button class="btn light" onclick="recharge(270)">₹270</button><button class="btn light" onclick="recharge(500)">₹500</button></div>
+   <p id="paymentMsg" class="tiny"></p><p><a class="link" href="https://razorpay.me/@atulverma1254" target="_blank" rel="noopener">Open Razorpay payment page ↗</a></p>
+  </div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Wallet activity</h3><div id="walletHistory" class="muted">No verified transactions yet.</div></div>
+ </section>
+ <section id="tab-profile" class="hidden">
+  <div class="section-head"><div><div class="eyebrow">YOUR ACCOUNT</div><h2>Profile & preferences</h2></div></div>
+  <div class="card"><label class="muted">Your name</label><input id="profileName" class="field"><label class="muted">Email (optional)</label><input id="profileEmail" class="field" type="email"><button class="btn dark" onclick="saveProfile()">Save profile</button><button class="btn light" style="margin-left:7px" onclick="logout()">Sign out on this device</button></div>
+  <div class="notice" style="margin-top:14px">This early version stores profile, planner and Lounge preview data in this browser only. It does not yet provide secure cross-device accounts or cloud backups.</div>
+ </section>
+</div>
+<div class="footer">90ML BY A3 · 90 DAYS. ONE LIFE. YOUR TRANSFORMATION.<br>Personal development platform. Results depend on your own effort and circumstances.</div>
+</main>
+<div id="signupModal" class="modal hidden"><div class="modalbox"><div class="eyebrow">START YOUR JOURNEY</div><h2>Your first day is free.</h2><p class="muted">Create your local profile to begin your 90-day journey.</p><label>Your name</label><input id="signupName" class="field" placeholder="Enter your name" maxlength="60"><label>Email (optional)</label><input id="signupEmail" class="field" type="email" placeholder="you@example.com"><p class="tiny">By continuing, you accept the Terms & Conditions and Privacy Policy. This preview does not create a verified online account.</p><button class="btn dark" style="width:100%" onclick="signup()">Begin free Day 1</button><button class="btn light" style="width:100%;margin-top:8px" onclick="closeSignup()">Cancel</button></div></div>
+<script>
+const KEY='90ml_a3_v1', PAYMENT_URL='https://razorpay.me/@atulverma1254';
+const defaultTasks=['Spend 10 minutes learning or reading','Move your body for at least 20 minutes','Practice your craft or a useful skill','Take one step toward a money or business goal','Connect meaningfully or take a mindful pause'];
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert('This browser could not save your changes. Check storage settings.')}}
+function today(){return new Date().toISOString().slice(0,10)}
+function dayNumber(){if(!state)return 1;return Math.min(90,Math.max(1,Math.floor((Date.now()-new Date(state.startedAt).getTime())/86400000)+1))}
+function openSignup(){document.getElementById('signupModal').classList.remove('hidden')}
+function closeSignup(){document.getElementById('signupModal').classList.add('hidden')}
+function signup(){const name=document.getElementById('signupName').value.trim();if(!name){alert('Please enter your name.');return}state={name,email:document.getElementById('signupEmail').value.trim(),startedAt:new Date().toISOString(),balance:0,completed:{},reflections:{},posts:[],transactions:[]};persist();closeSignup();render()}
+function openProfile(){if(!state){openSignup();return}showTab('profile')}
+function render(){const onboard=document.getElementById('onboarding'),app=document.getElementById('app');if(!state){onboard.classList.remove('hidden');app.classList.add('hidden');document.getElementById('accountBtn').textContent='Sign in';return}onboard.classList.add('hidden');app.classList.remove('hidden');document.getElementById('accountBtn').textContent='My profile';const day=dayNumber(),date=today();document.getElementById('hello').textContent='Welcome, '+state.name+'.';document.getElementById('dateLine').textContent=day===1?'Your first day is free. Make it meaningful.':'Your next step starts today. Keep showing up.';document.getElementById('dayTag').textContent='DAY '+day+' / 90';document.getElementById('accessTag').textContent=day===1?'FREE FIRST DAY':'₹9 DAILY ACCESS · WALLET BILLING PENDING';document.getElementById('dayStat').textContent=day+'/90';document.getElementById('journeyDay').textContent=day;document.getElementById('journeyProgress').style.width=(day/90*100)+'%';document.getElementById('balanceStat').textContent='₹'+Number(state.balance||0).toFixed(0);document.getElementById('walletAmount').textContent='₹'+Number(state.balance||0).toFixed(2);document.getElementById('profileName').value=state.name;document.getElementById('profileEmail').value=state.email||'';const done=state.completed[date]||[];const pct=Math.round(done.length/defaultTasks.length*100);document.getElementById('tasksStat').textContent=pct+'%';document.getElementById('taskCount').textContent=done.length+' of '+defaultTasks.length+' complete';document.getElementById('taskProgress').style.width=pct+'%';document.getElementById('streakStat').textContent=Object.keys(state.completed).filter(k=>state.completed[k].length===5).length;document.getElementById('taskList').innerHTML=defaultTasks.map((t,i)=>'<div class="task '+(done.includes(i)?'done':'')+'"><input type="checkbox" '+(done.includes(i)?'checked':'')+' onchange="toggleTask('+i+',this.checked)"><label>'+esc(t)+'</label></div>').join('');document.getElementById('reflection').value=state.reflections[date]||'';renderPosts();renderWallet();document.getElementById('headerStatus').textContent='DAY '+day+' · '+state.name}
+function toggleTask(i,checked){const d=today();state.completed[d]=state.completed[d]||[];state.completed[d]=checked?[...new Set([...state.completed[d],i])]:state.completed[d].filter(x=>x!==i);persist();render()}
+function saveReflection(){state.reflections[today()]=document.getElementById('reflection').value;persist();document.getElementById('reflectionMsg').textContent='Saved on this device.'}
+function showTab(tab){document.querySelectorAll('[id^="tab-"]').forEach(x=>x.classList.add('hidden'));document.getElementById('tab-'+tab).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));if(tab==='wallet')renderWallet();window.scrollTo({top:0,behavior:'smooth'})}
+function addPost(){const t=document.getElementById('postText').value.trim();if(!t)return;state.posts.unshift({text:t,date:new Date().toLocaleString()});document.getElementById('postText').value='';persist();renderPosts()}
+function renderPosts(){const p=document.getElementById('posts');if(!p)return;p.innerHTML=(state.posts||[]).map(x=>'<div class="post"><strong>'+esc(state.name)+'</strong> <span class="tiny">'+esc(x.date)+'</span><p>'+esc(x.text)+'</p></div>').join('')||'<p class="muted">Your Lounge preview is quiet. Share the first thought.</p>'}
+function recharge(amount){document.getElementById('paymentMsg').textContent='Opening Razorpay. Wallet credit will remain pending until payment is verified by the live backend.';window.open(PAYMENT_URL,'_blank','noopener')}
+function renderWallet(){const h=document.getElementById('walletHistory');h.innerHTML=(state.transactions||[]).length?state.transactions.map(x=>'<div class="post">'+esc(x.label)+' · ₹'+Number(x.amount).toFixed(2)+' <span class="tiny">'+esc(x.date)+'</span></div>').join(''):'No verified transactions yet.'}
+function saveProfile(){const n=document.getElementById('profileName').value.trim();if(!n){alert('Name cannot be empty.');return}state.name=n;state.email=document.getElementById('profileEmail').value.trim();persist();render();showTab('profile')}
+function logout(){if(confirm('Sign out and clear this browser profile? This removes this device’s locally stored journey data.')){localStorage.removeItem(KEY);state=null;render()}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
+</body></html>
