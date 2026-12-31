@@ -83,8 +83,13 @@
 </div>
 <div class="footer">90ML BY A3 · 90 DAYS. ONE LIFE. YOUR TRANSFORMATION.<br>Personal development platform. Results depend on your own effort and circumstances.</div>
 </main>
-<div id="signupModal" class="modal hidden"><div class="modalbox"><div class="eyebrow">START YOUR JOURNEY</div><h2>Your first day is free.</h2><p class="muted">Create your local profile to begin your 90-day journey.</p><label>Your name</label><input id="signupName" class="field" placeholder="Enter your name" maxlength="60"><label>Email (optional)</label><input id="signupEmail" class="field" type="email" placeholder="you@example.com"><p class="tiny">By continuing, you accept the Terms & Conditions and Privacy Policy. This preview does not create a verified online account.</p><button class="btn dark" style="width:100%" onclick="signup()">Begin free Day 1</button><button class="btn light" style="width:100%;margin-top:8px" onclick="closeSignup()">Cancel</button></div></div>
+<div id="signupModal" class="modal hidden"><div class="modalbox"><div class="eyebrow">START YOUR JOURNEY</div><h2>Your first day is free.</h2><p class="muted">Create your local profile to begin your 90-day journey.</p><label id="authNameLabel">Your name</label><input id="signupName" class="field" placeholder="Enter your name" maxlength="60"><label>Email</label><input id="signupEmail" class="field" type="email" placeholder="you@example.com" required><label>Password</label><input id="signupPassword" class="field" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password"><p class="tiny" id="authHelp">Create a secure account. You may need to confirm your email before signing in.</p><p class="tiny">By continuing, you accept the Terms & Conditions and Privacy Policy.</p><button class="btn dark" id="authSubmit" style="width:100%" onclick="signup()">Create account</button><button class="btn light" id="authSwitch" style="width:100%;margin-top:8px" onclick="toggleAuthMode()">Already registered? Sign in</button><button class="btn light" style="width:100%;margin-top:8px" onclick="closeSignup()">Cancel</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL="https://cpgjrqaktkbcfnbidjum.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_FEOrKMm4EiseRATKnMZw_A_InSQy2tj";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let authMode="signup";
 const KEY='90ml_a3_v1', PAYMENT_URL='https://razorpay.me/@atulverma1254';
 const defaultTasks=['Spend 10 minutes learning or reading','Move your body for at least 20 minutes','Practice your craft or a useful skill','Take one step toward a money or business goal','Connect meaningfully or take a mindful pause'];
 let state=load();
@@ -92,21 +97,56 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert('This browser could not save your changes. Check storage settings.')}}
 function today(){return new Date().toISOString().slice(0,10)}
 function dayNumber(){if(!state)return 1;return Math.min(90,Math.max(1,Math.floor((Date.now()-new Date(state.startedAt).getTime())/86400000)+1))}
-function openSignup(){document.getElementById('signupModal').classList.remove('hidden')}
+function openSignup(){authMode="signup";updateAuthMode();document.getElementById('signupModal').classList.remove('hidden')}
 function closeSignup(){document.getElementById('signupModal').classList.add('hidden')}
-function signup(){const name=document.getElementById('signupName').value.trim();if(!name){alert('Please enter your name.');return}state={name,email:document.getElementById('signupEmail').value.trim(),startedAt:new Date().toISOString(),balance:0,completed:{},reflections:{},posts:[],transactions:[]};persist();closeSignup();render()}
+function toggleAuthMode(){authMode=authMode==="signup"?"login":"signup";updateAuthMode()}
+function updateAuthMode(){const login=authMode==="login";document.getElementById('authNameLabel').classList.toggle('hidden',login);document.getElementById('signupName').classList.toggle('hidden',login);document.getElementById('authSubmit').textContent=login?"Sign in":"Create account";document.getElementById('authSwitch').textContent=login?"New here? Create an account":"Already registered? Sign in";document.getElementById('authHelp').textContent=login?"Sign in to continue your 90ML journey.":"Create a secure account. You may need to confirm your email before signing in."}
+async function signup(){
+ const email=document.getElementById('signupEmail').value.trim().toLowerCase();
+ const password=document.getElementById('signupPassword').value;
+ const name=document.getElementById('signupName').value.trim();
+ if(!email||!password||password.length<8){alert('Enter a valid email and a password of at least 8 characters.');return}
+ if(authMode==="signup"&&!name){alert('Please enter your name.');return}
+ const btn=document.getElementById('authSubmit');btn.disabled=true;btn.textContent="Please wait...";
+ try{
+  if(authMode==="signup"){
+   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:name}}});
+   if(error)throw error;
+   if(!data.session){alert('Account created. Check your email for the confirmation link, then return here and sign in.');authMode="login";updateAuthMode();return}
+   await finishLogin(data.session.user,name);
+  }else{
+   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   await finishLogin(data.user);
+  }
+ }catch(e){alert(e.message||'Could not complete account setup. Please try again.')}
+ finally{btn.disabled=false;updateAuthMode()}
+}
+async function finishLogin(user,nameOverride){
+ const displayName=nameOverride||user.user_metadata?.display_name||user.email?.split('@')[0]||'90ML Member';
+ const {error:profileError}=await supabaseClient.from('profiles').upsert({id:user.id,display_name:displayName,updated_at:new Date().toISOString()},{onConflict:'id'});
+ if(profileError)throw profileError;
+ const {data:profile}=await supabaseClient.from('profiles').select('display_name,created_at').eq('id',user.id).single();
+ const {data:entries}=await supabaseClient.from('daily_entries').select('entry_date,completed_tasks,reflection').eq('user_id',user.id);
+ const {data:posts}=await supabaseClient.from('lounge_posts').select('id,body,created_at').order('created_at',{ascending:false}).limit(50);
+ state={userId:user.id,name:profile?.display_name||displayName,email:user.email,startedAt:profile?.created_at||new Date().toISOString(),balance:0,completed:{},reflections:{},posts:(posts||[]).map(p=>({text:p.body,date:new Date(p.created_at).toLocaleString()})),transactions:[]};
+ (entries||[]).forEach(e=>{const d=String(e.entry_date).slice(0,10);state.completed[d]=e.completed_tasks||[];state.reflections[d]=e.reflection||''});
+ persist();closeSignup();render();
+}
+async function saveDailyEntry(){if(!state?.userId)return;const date=today();const {error}=await supabaseClient.from('daily_entries').upsert({user_id:state.userId,entry_date:date,completed_tasks:state.completed[date]||[],reflection:state.reflections[date]||'',updated_at:new Date().toISOString()},{onConflict:'user_id,entry_date'});if(error)console.error('Daily entry sync failed:',error.message)}
 function openProfile(){if(!state){openSignup();return}showTab('profile')}
 function render(){const onboard=document.getElementById('onboarding'),app=document.getElementById('app');if(!state){onboard.classList.remove('hidden');app.classList.add('hidden');document.getElementById('accountBtn').textContent='Sign in';return}onboard.classList.add('hidden');app.classList.remove('hidden');document.getElementById('accountBtn').textContent='My profile';const day=dayNumber(),date=today();document.getElementById('hello').textContent='Welcome, '+state.name+'.';document.getElementById('dateLine').textContent=day===1?'Your first day is free. Make it meaningful.':'Your next step starts today. Keep showing up.';document.getElementById('dayTag').textContent='DAY '+day+' / 90';document.getElementById('accessTag').textContent=day===1?'FREE FIRST DAY':'₹9 DAILY ACCESS · WALLET BILLING PENDING';document.getElementById('dayStat').textContent=day+'/90';document.getElementById('journeyDay').textContent=day;document.getElementById('journeyProgress').style.width=(day/90*100)+'%';document.getElementById('balanceStat').textContent='₹'+Number(state.balance||0).toFixed(0);document.getElementById('walletAmount').textContent='₹'+Number(state.balance||0).toFixed(2);document.getElementById('profileName').value=state.name;document.getElementById('profileEmail').value=state.email||'';const done=state.completed[date]||[];const pct=Math.round(done.length/defaultTasks.length*100);document.getElementById('tasksStat').textContent=pct+'%';document.getElementById('taskCount').textContent=done.length+' of '+defaultTasks.length+' complete';document.getElementById('taskProgress').style.width=pct+'%';document.getElementById('streakStat').textContent=Object.keys(state.completed).filter(k=>state.completed[k].length===5).length;document.getElementById('taskList').innerHTML=defaultTasks.map((t,i)=>'<div class="task '+(done.includes(i)?'done':'')+'"><input type="checkbox" '+(done.includes(i)?'checked':'')+' onchange="toggleTask('+i+',this.checked)"><label>'+esc(t)+'</label></div>').join('');document.getElementById('reflection').value=state.reflections[date]||'';renderPosts();renderWallet();document.getElementById('headerStatus').textContent='DAY '+day+' · '+state.name}
-function toggleTask(i,checked){const d=today();state.completed[d]=state.completed[d]||[];state.completed[d]=checked?[...new Set([...state.completed[d],i])]:state.completed[d].filter(x=>x!==i);persist();render()}
-function saveReflection(){state.reflections[today()]=document.getElementById('reflection').value;persist();document.getElementById('reflectionMsg').textContent='Saved on this device.'}
+function toggleTask(i,checked){const d=today();state.completed[d]=state.completed[d]||[];state.completed[d]=checked?[...new Set([...state.completed[d],i])]:state.completed[d].filter(x=>x!==i);persist();saveDailyEntry();render()}
+function saveReflection(){state.reflections[today()]=document.getElementById('reflection').value;persist();saveDailyEntry();document.getElementById('reflectionMsg').textContent='Saved to your 90ML account.'}
 function showTab(tab){document.querySelectorAll('[id^="tab-"]').forEach(x=>x.classList.add('hidden'));document.getElementById('tab-'+tab).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));if(tab==='wallet')renderWallet();window.scrollTo({top:0,behavior:'smooth'})}
-function addPost(){const t=document.getElementById('postText').value.trim();if(!t)return;state.posts.unshift({text:t,date:new Date().toLocaleString()});document.getElementById('postText').value='';persist();renderPosts()}
+async function addPost(){const t=document.getElementById('postText').value.trim();if(!t)return;if(!state?.userId){alert('Please sign in again.');return}const {error}=await supabaseClient.from('lounge_posts').insert({user_id:state.userId,body:t});if(error){alert('Could not publish: '+error.message);return}const {data:posts}=await supabaseClient.from('lounge_posts').select('id,body,created_at').order('created_at',{ascending:false}).limit(50);state.posts=(posts||[]).map(p=>({text:p.body,date:new Date(p.created_at).toLocaleString()}));document.getElementById('postText').value='';persist();renderPosts()}
 function renderPosts(){const p=document.getElementById('posts');if(!p)return;p.innerHTML=(state.posts||[]).map(x=>'<div class="post"><strong>'+esc(state.name)+'</strong> <span class="tiny">'+esc(x.date)+'</span><p>'+esc(x.text)+'</p></div>').join('')||'<p class="muted">Your Lounge preview is quiet. Share the first thought.</p>'}
 function recharge(amount){document.getElementById('paymentMsg').textContent='Opening Razorpay. Wallet credit will remain pending until payment is verified by the live backend.';window.open(PAYMENT_URL,'_blank','noopener')}
 function renderWallet(){const h=document.getElementById('walletHistory');h.innerHTML=(state.transactions||[]).length?state.transactions.map(x=>'<div class="post">'+esc(x.label)+' · ₹'+Number(x.amount).toFixed(2)+' <span class="tiny">'+esc(x.date)+'</span></div>').join(''):'No verified transactions yet.'}
-function saveProfile(){const n=document.getElementById('profileName').value.trim();if(!n){alert('Name cannot be empty.');return}state.name=n;state.email=document.getElementById('profileEmail').value.trim();persist();render();showTab('profile')}
-function logout(){if(confirm('Sign out and clear this browser profile? This removes this device’s locally stored journey data.')){localStorage.removeItem(KEY);state=null;render()}}
+async function saveProfile(){const n=document.getElementById('profileName').value.trim();if(!n){alert('Name cannot be empty.');return}state.name=n;state.email=document.getElementById('profileEmail').value.trim();const {error}=await supabaseClient.from('profiles').update({display_name:n,updated_at:new Date().toISOString()}).eq('id',state.userId);if(error){alert('Profile update failed: '+error.message);return}persist();render();showTab('profile')}
+async function logout(){if(confirm('Sign out of your 90ML account on this device?')){await supabaseClient.auth.signOut();localStorage.removeItem(KEY);state=null;render()}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 render();
+supabaseClient.auth.getSession().then(async({data,error})=>{if(error){console.error(error);return}if(data.session?.user&&!state?.userId){try{await finishLogin(data.session.user)}catch(e){console.error('Account sync failed:',e.message)}}});
 </script>
 </body></html>
